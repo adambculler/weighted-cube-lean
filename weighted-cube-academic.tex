@@ -1,0 +1,117 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.1in}\setlength{\oddsidemargin}{.2in}
+\setlength{\textheight}{8.65in}\setlength{\topmargin}{-.25in}
+\setlength{\headheight}{0pt}\setlength{\headsep}{.3in}
+\setlength{\footskip}{30pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\title{Disjoint heavy edges in weighted hypercubes}
+\author{Adam Blake Culler}\date{December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $S$ consist of $2^{n-1}+k$ vertices of the Boolean cube, where $k\geq 0$, with nonnegative rational coordinate weights $w_1,\ldots,w_n$ not all zero. We prove that $S$ contains $k$ pairwise disjoint edges of positive weight for which the product of the weighted degrees of the endpoints in $S$ is at least $\sum_i w_i^2$. The bound is sharp for each choice of weights. When some weights vanish, we determine the minimum matching number subject to prescribed occupancies of the components formed by the positive edges. The proof uses a signed adjacency operator over $\Q$ and a vertex cover argument.
+\end{abstract}
+\section{Introduction}
+Huang \cite[Theorem 1.1]{huang} proved that every induced subgraph of the $n$-cube on more than half its vertices has maximum degree at least $\sqrt n$. Laplante, Naserasr and Sunny \cite[Corollary 3]{lns} showed that two adjacent vertices have degree product at least $n$. We ask how many such edges can be chosen without a common endpoint. When some weights vanish, the number of selected vertices in each component gives a finer bound than the total alone.
+
+Write $Q_n=\{0,1\}^n$, where $n\geq 1$, and denote by $x^{(i)}$ the vertex obtained from $x$ by changing its $i$th bit. Give every edge in direction $i$ weight $w_i\in\Q_{\geq 0}$. Put
+\[
+ E=\sum_{i=1}^n w_i^2>0,\qquad d_S(x)=\sum_{i:\,x^{(i)}\in S}w_i.
+\]
+For $S\subseteq Q_n$, let $H(S)$ be the graph on $S$ whose edges are the pairs $xy$ satisfying
+\begin{equation}\label{heavy}
+ y=x^{(i)},\qquad w_i>0,\qquad d_S(x)d_S(y)\geq E.
+\end{equation}
+We call these edges \emph{heavy} and denote the matching number of $H(S)$ by $\nu(S)$. The degrees in \eqref{heavy} are those of the induced weighted cube on $S$, not those of $H(S)$.
+
+\begin{theorem}\label{global}
+For every integer $0\leq k\leq 2^{n-1}$, if $|S|\geq 2^{n-1}+k$, then $\nu(S)\geq k$. For each such $k$ there exists a set of size $2^{n-1}+k$ with $\nu(S)=k$.
+\end{theorem}
+For unit weights, at least one endpoint of each heavy edge has degree at least $\sqrt n$. Theorem~\ref{global} thus gives $k$ distinct vertices of degree at least $\sqrt n$.
+
+\section{A weighted degree-product inequality}
+Mathews \cite[Theorem 1.2]{mathews} gives a weighted maximum-degree bound. A related construction of Karasev \cite[\S\S1.2--1.3]{karasev} yields the degree-product estimate below by applying the eigenvector equation at two adjacent vertices. We give a proof over $\Q$ that does not require adjoining $\sqrt E$.
+
+\begin{lemma}\label{one}
+If $T\subseteq Q_n$ and $|T|>2^{n-1}$, then $H(T)$ contains an edge.
+\end{lemma}
+\begin{proof}
+Define a linear operator $D$ on $\Q^{Q_n}$ recursively, starting with the zero operator in dimension zero. Order the vertices by the first coordinate. If $B$ is the operator for the weights $w_2,\ldots,w_n$, put
+\[
+ D=\begin{pmatrix}B&w_1I\\w_1I&-B\end{pmatrix}.
+\]
+In row $x$ the coefficient of $x^{(i)}$ is $\pm w_i$, and all other entries vanish. The off-diagonal blocks of $D^2$ cancel; each diagonal block is $B^2+w_1^2 I$. Induction gives $D^2=EI$.
+
+Let $V_T$ be the subspace of functions supported in $T$. The map
+\[
+ V_T\longrightarrow \Q^{Q_n\setminus T},\qquad f\longmapsto (Df)|_{Q_n\setminus T}
+\]
+has a nontrivial kernel since $|T|>2^n-|T|$. Choose a nonzero $f$ in this kernel and set $g=Df$. Then $f,g\in V_T$ and $Dg=Ef$.
+
+Choose $x$ with $|f(x)|=\|f\|_\infty=M$. Since $EM>0$, at least one positive-weight neighbor of $x$ in $T$ has nonzero $g$-value. Among the positive-weight neighbors of $x$ in $T$, choose $y$ maximizing $|g(y)|$. Applying the triangle inequality in row $x$ of $Dg$ and row $y$ of $Df$, respectively, gives
+\begin{align*}
+ EM&=|(Dg)(x)|\leq d_T(x)|g(y)|,\\
+ |g(y)|&=|(Df)(y)|\leq d_T(y)M.
+\end{align*}
+Combining the inequalities and dividing by $M$ proves \eqref{heavy} for $T$.
+\end{proof}
+
+\section{The matching number}
+\begin{proof}[Proof of Theorem~\ref{global}]
+Let $C$ be a vertex cover of $H(S)$. If $|C|<k$, then $T=S\setminus C$ has more than $2^{n-1}$ vertices. By Lemma~\ref{one} there is an edge $xy$ of $H(T)$. Nonnegativity of the weights implies
+\[
+ E\leq d_T(x)d_T(y)\leq d_S(x)d_S(y).
+\]
+Thus $xy$ is an edge of $H(S)$ disjoint from $C$, a contradiction. Every vertex cover therefore has size at least $k$. Each edge changes the parity of the Hamming weight, so $H(S)$ is bipartite. K\H{o}nig's theorem gives $\nu(S)\geq k$.
+
+For equality, take all vertices of even Hamming weight and any $k$ vertices of odd Hamming weight. Each parity class has size $2^{n-1}$, since a flip in the first coordinate interchanges the classes. A matching uses a distinct odd vertex for each edge, so $\nu(S)\leq k$.
+\end{proof}
+
+\section{Prescribed component sizes}
+Let $r=|\{i:w_i>0\}|$ and $h=2^{r-1}$. Deleting the zero-weight edges of $Q_n$ leaves a family $\mathcal C$ of $2^{n-r}$ disjoint $r$-cubes, one for each assignment of the zero-weight coordinates. For $a\in\mathbb R$ write $a_+=\max\{a,0\}$.
+
+\begin{theorem}\label{profile}
+For integers $0\leq s_C\leq 2^r$ indexed by $C\in\mathcal C$,
+\begin{equation}\label{minimum}
+ \min_{\substack{S\subseteq Q_n\\|S\cap C|=s_C\ (C\in\mathcal C)}}\nu(S)
+ =\sum_{C\in\mathcal C}(s_C-h)_+.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The positive directions in each component give the same sum of squared weights $E$ as in $Q_n$. For $x\in S\cap C$, the weighted degree calculated in $S\cap C$ equals $d_S(x)$, since every edge leaving $C$ has weight zero. Hence $H(S)$ is the disjoint union of the heavy-edge graphs of the selections $S\cap C$. Their matching numbers add.
+
+When $s_C>h$, Theorem~\ref{global} in dimension $r$ gives a lower bound of $s_C-h$, attained by taking one parity class in $C$ and $s_C-h$ vertices of the other. When $s_C\leq h$, one may choose all $s_C$ vertices in a single parity class, giving matching number zero. These choices are independent across components.
+\end{proof}
+
+If $|S|=2^{n-1}+k$ with $k\geq0$, then $\sum_C(s_C-h)=k$. Consequently the right side of \eqref{minimum} exceeds the global bound by exactly $\sum_C(h-s_C)_+$. The two bounds agree precisely when no component is less than half full.
+
+\paragraph{Example.} Give the horizontal, vertical and depth directions of $Q_3$ weights $2,1,0$, respectively. Here $E=5$ and $h=2$. Select all four front vertices and the upper left back vertex. Each front vertex has degree three, so the two horizontal edges form a maximum matching. Move the lower right front vertex to the corresponding back vertex. The back vertices are now diagonally opposite. The remaining front edges have degree products $3\cdot2=6$ and $3\cdot1=3$, so only the horizontal edge is heavy. These two selections attain the minima for $(4,1)$ and $(3,2)$, respectively.
+
+The minimum need not describe every placement. With unit weights on $Q_3$, four vertices of even parity give matching number zero, whereas the four vertices of a face give matching number two. Both selections have the same component occupancy.
+
+\newpage
+\section{Formalization}
+The accompanying Lean~4 development proves Theorems~\ref{global} and~\ref{profile} for rational weights. The declarations \texttt{FinalCube.matching} and \texttt{FinalCube.sharpness} give the lower bound and its attainment. The declaration \texttt{FinalCube.profile\_minimum} gives \eqref{minimum}.
+
+The formal proof uses Hall's theorem in place of K\H{o}nig's theorem. Let $L$ and $R$ be the two parity classes of the full cube, with vertices outside $S$ isolated. For $X\subseteq L$, the set $(L\setminus X)\cup N(X)$ covers all heavy edges. The cover bound therefore implies
+\[
+ |N(X)|\geq |X|-(|L|-k).
+\]
+Adjoin $|L|-k$ vertices to $R$, each adjacent to every vertex of $L$. The resulting graph satisfies Hall's condition for every nonempty $X$, and trivially for the empty set. A matching saturating $L$ uses at most $|L|-k$ added vertices, leaving at least $k$ original edges.
+
+The source archive includes the verification script and dependency manifest. Rebuilding the project with Lean~4.35.0 and precompiled Mathlib dependencies yielded only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as axiom dependencies of the final results.
+
+\paragraph{Acknowledgments.} The author directed the project and used \mbox{gpt-6.3-astra} for proof development, review and editing, \mbox{Qwen4-35B-A3B} for Lean proofs, and \mbox{Inkling-2-Mini-26B} for literature review, mathematical checks and drafting.
+
+\begin{thebibliography}{9}
+\bibitem{huang} H. Huang, Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture, \emph{Ann. of Math.} (2) \textbf{190} (2019), 949--955. arXiv:1907.00847.
+\bibitem{karasev} R. Karasev, Huang's theorem and the exterior algebra, arXiv:1907.11175v2 (2019).
+\bibitem{lns} S. Laplante, R. Naserasr and A. Sunny, Sensitivity lower bounds from linear dependencies, in \emph{45th International Symposium on Mathematical Foundations of Computer Science}, LIPIcs \textbf{170} (2020), article 62. doi:10.4230/LIPIcs.MFCS.2020.62.
+\bibitem{mathews} D. V. Mathews, The sensitivity conjecture, induced subgraphs of cubes, and Clifford algebras, arXiv:1907.12357 (2019).
+\end{thebibliography}
+\end{document}

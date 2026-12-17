@@ -1,0 +1,36 @@
+name = "cube_paper"
+
+# Pinned dependency setup for the cube proof package.
+# The Lean toolchain is pinned separately in ./lean-toolchain.
+# Mathlib revision matches the frozen strict replay run (strict.uSZN8J).
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+# All thirteen modules compile as one library; import order is handled by Lake.
+# The primary verified verification path is ./verify.sh (plain `lean` replay,
+# identical to the frozen strict run); `lake build Cube` is an equivalent
+# alternative once dependencies are present.
+[[lean_lib]]
+name = "Cube"
+roots = [
+  "Neighbor",
+  "SupportedSignal",
+  "HeavyEdge",
+  "Cover",
+  "Components",
+  "CoverMatching",
+  "CubeParity",
+  "Sharpness",
+  "Integration",
+  "Profile",
+  "Capstone",
+  "Audit",
+  "Final",
+]

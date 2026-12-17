@@ -1,0 +1,294 @@
+2026-12-17T15:31:09-05:00
+TOOLCHAIN=leanprover/lean4:v4.35.0
+Using local dependency libraries.
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+8be53b8b25fd524c1b51985027e00161f39effd42cad698a01c1ae9cf4c7b489  Neighbor.lean
+464d954d31970f6496ace7f2c6f19c10455261b6c707c103b3bf55dcb6959572  SupportedSignal.lean
+63d0b9503f6c3714130f12a4e2bd171438bf8ad22b83882028a29b662a24c3d3  HeavyEdge.lean
+a78605b81018f2ec59f134ccb41b6e08ecc16c7930cc839aa4c16e79b5cedd7c  Cover.lean
+45d2bad71fcbba2fb911783e00f1213bfd2dbe2765cf20ea51c406093d2f5ff8  Components.lean
+27be6015be5ad6eb3eb0a1c899fdf553c955c17c275579465398f95140a01cde  CoverMatching.lean
+defce93701d20790339855663ffccdfc8faf8556d4fdc4f9fd46f8a1a45f1adb  CubeParity.lean
+a1a41e2a366e00b9cf0aa7c0ebc0fbcc29b6a8245274d33a8587c430f80b0c65  Sharpness.lean
+acabed0916d92ae02163e33e457c4ec299b376a158f5327c1952db9631b8786f  Integration.lean
+ce846c8d20e15838442fc09006a9a1afef8cbd776a699ec160edce4933640048  Profile.lean
+ae759fe2fce8d00d58d76dc6846225f91de24626e5f0271b5f840d09050372dd  Capstone.lean
+05c7682b3c10d32fe7f715cc07a7cd5bcf0b2a98551fe1125775b585f45abe3e  Audit.lean
+bbceb6c3049ce5ff160aaec89286919a2abc9d8267f3d753e8073df476c65a4c  Final.lean
+9b7e4828db67a4c4f02cc8dd6580647e73dd6fc1f0ef167934d3a6c410062cb1  verify.sh
+3ea13790414568c5c46f71cecd6370fe21562adca5b73e65fd8cbe27b1231ade  README.md
+6ddcaef8b145588e293e0b18ac5abf266ab1600e318c5317e02e4dcc843721a9  lakefile.toml
+ac6916654944823525470230efe0bf51ce687aa639a6675e4d06f9da97f57d74  lake-manifest.json
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o Neighbor.olean Neighbor.lean
+'Neighbor.card_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neighbor.degT_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neighbor.abs_D_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neighbor.abs_D_le_local' depends on axioms: [propext, Classical.choice, Quot.sound]
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o SupportedSignal.olean SupportedSignal.lean
+'SupportedSignal.exists_nonzero_supported_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupportedSignal.exists_nonzero_ker_of_finrank_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o HeavyEdge.olean HeavyEdge.lean
+'HeavyEdge.exists_heavy_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+HeavyEdge.exists_heavy_edge : ∀ (w : List ℚ),
+  (∀ a ∈ w, 0 ≤ a) →
+    0 < energy w →
+      ∀ (T : Finset (Vertex w)),
+        #T > 2 ^ (w.length - 1) →
+          ∃ x y i, x ∈ T ∧ y ∈ T ∧ y = flipAt i w x ∧ 0 < weightAt i w ∧ energy w ≤ degT T x * degT T y
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o Cover.olean Cover.lean
+'Cover.degT_le_degT_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover.exists_retained_edge_of_card_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover.vertex_cover_ge_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover.cover_ge_excess_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cover.vertex_cover_ge_excess : ∀ {w : List ℚ},
+  (∀ a ∈ w, 0 ≤ a) →
+    0 < energy w →
+      ∀ (S C : Finset (Vertex w)),
+        C ⊆ S →
+          (∀ (x : Vertex w) (i : ℕ),
+              x ∈ S → 0 < weightAt i w → energy w ≤ degT S x * degT S (flipAt i w x) → x ∈ C ∨ flipAt i w x ∈ C) →
+            #S ≤ #C + 2 ^ (w.length - 1)
+@Cover.cover_ge_excess_of_card : ∀ {w : List ℚ},
+  (∀ a ∈ w, 0 ≤ a) →
+    0 < energy w →
+      ∀ (S C : Finset (Vertex w)),
+        C ⊆ S →
+          ∀ (k : ℕ),
+            (∀ (x : Vertex w) (i : ℕ),
+                x ∈ S → 0 < weightAt i w → energy w ≤ degT S x * degT S (flipAt i w x) → x ∈ C ∨ flipAt i w x ∈ C) →
+              #S = 2 ^ (w.length - 1) + k → k ≤ #C
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o Components.olean Components.lean
+'Component.coords_embed' depends on axioms: [propext, Quot.sound]
+'Component.embed_coords' depends on axioms: [propext, Quot.sound]
+'Component.zeros' depends on axioms: [propext, Quot.sound]
+'Component.positives' depends on axioms: [propext, Quot.sound]
+'Component.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.coords' depends on axioms: [propext, Quot.sound]
+'Component.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.all_pos' depends on axioms: [propext, Quot.sound]
+'Component.dimension_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.embed' depends on axioms: [propext, Quot.sound]
+'Component.restrict_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.lift_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.fixed_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.degree_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.degree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.positiveEdge' depends on axioms: [propext, Quot.sound]
+'Component.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.positiveEdge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.retained_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.reduce_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.fiber_assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.assemble_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.setEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.card_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.sum_card_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.realize_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Component.positive_connected' depends on axioms: [propext, Quot.sound]
+'Component.reachable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o CoverMatching.olean CoverMatching.lean
+'CoverMatching.paddedInjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoverMatching.of_cover_bound.{u_1} {α : Type u_1} {L R : Finset α} {E : α → α → Prop} {k : ℕ}
+  (bound : ∀ (C : Finset α), (∀ x ∈ L, ∀ y ∈ R, E x y → x ∈ C ∨ y ∈ C) → k ≤ #C) :
+  ∃ M, k ≤ #M ∧ (∀ p ∈ M, p.1 ∈ L ∧ p.2 ∈ R ∧ E p.1 p.2) ∧ Set.InjOn Prod.fst ↑M ∧ Set.InjOn Prod.snd ↑M
+'CoverMatching.of_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CoverMatching.matching_of_cover_bound.{u_1} {α : Type u_1} {L R : Finset α} {E : α → α → Prop} {k : ℕ}
+  (lr : Disjoint L R) (bound : ∀ (C : Finset α), (∀ x ∈ L, ∀ y ∈ R, E x y → x ∈ C ∨ y ∈ C) → k ≤ #C) :
+  ∃ M,
+    k ≤ #M ∧
+      (∀ p ∈ M, p.1 ∈ L ∧ p.2 ∈ R ∧ E p.1 p.2) ∧
+        Set.InjOn Prod.fst ↑M ∧ Set.InjOn Prod.snd ↑M ∧ ∀ p ∈ M, ∀ q ∈ M, p.1 ≠ q.2
+'CoverMatching.matching_of_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o CubeParity.olean CubeParity.lean
+CubeParity.parity (w : List ℚ) : Vertex w → Bool
+'CubeParity.parity' does not depend on any axioms
+CubeParity.parity_flipAt {w : List ℚ} {i : ℕ} (hi : i < w.length) (x : Vertex w) :
+  CubeParity.parity w (flipAt i w x) = !CubeParity.parity w x
+'CubeParity.parity_flipAt' depends on axioms: [propext]
+CubeParity.parity_flip_pos {w : List ℚ} {i : ℕ} (hi : 0 < weightAt i w) (x : Vertex w) :
+  CubeParity.parity w (flipAt i w x) = !CubeParity.parity w x
+'CubeParity.parity_flip_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeParity.side (w : List ℚ) (b : Bool) : Finset (Vertex w)
+'CubeParity.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeParity.mem_side {w : List ℚ} {b : Bool} {x : Vertex w} : x ∈ CubeParity.side w b ↔ CubeParity.parity w x = b
+'CubeParity.mem_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeParity.balanced {w : List ℚ} (h : 0 < energy w) : #(CubeParity.side w false) = #(CubeParity.side w true)
+'CubeParity.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeParity.card_side {w : List ℚ} (h : 0 < energy w) (b : Bool) : #(CubeParity.side w b) = Fintype.card (Vertex w) / 2
+'CubeParity.card_side' depends on axioms: [propext, Classical.choice, Quot.sound]
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o Sharpness.olean Sharpness.lean
+CubeParity.select_odd {w : List ℚ} (h : 0 < energy w) (k : ℕ) (hk : k ≤ Fintype.card (Vertex w) / 2) :
+  ∃ S ⊆ CubeParity.side w true, #S = k
+'CubeParity.select_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeParity.card_selection {w : List ℚ} (h : 0 < energy w) {S : Finset (Vertex w)} (hs : S ⊆ CubeParity.side w true) :
+  #(CubeParity.side w false ∪ S) = Fintype.card (Vertex w) / 2 + #S
+'CubeParity.card_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeParity.oddEnd {w : List ℚ} (e : Vertex w × Vertex w) : Vertex w
+'CubeParity.oddEnd' does not depend on any axioms
+CubeParity.Matching {w : List ℚ} (M : Finset (Vertex w × Vertex w)) : Prop
+'CubeParity.Matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeParity.InternalPos {w : List ℚ} (T : Finset (Vertex w)) (e : Vertex w × Vertex w) : Prop
+'CubeParity.InternalPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeParity.oddEnd_inj {w : List ℚ} {M : Finset (Vertex w × Vertex w)} (hm : CubeParity.Matching M) :
+  Set.InjOn CubeParity.oddEnd ↑M
+'CubeParity.oddEnd_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeParity.oddEnd_mem {w : List ℚ} {S : Finset (Vertex w)} {e : Vertex w × Vertex w}
+  (he : CubeParity.InternalPos (CubeParity.side w false ∪ S) e) : CubeParity.oddEnd e ∈ S
+'CubeParity.oddEnd_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeParity.matching_le {w : List ℚ} {S : Finset (Vertex w)} {M : Finset (Vertex w × Vertex w)}
+  (hm : CubeParity.Matching M) (he : ∀ e ∈ M, CubeParity.InternalPos (CubeParity.side w false ∪ S) e) : #M ≤ #S
+'CubeParity.matching_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeParity.sharpness_upper {w : List ℚ} (h : 0 < energy w) (k : ℕ) (hk : k ≤ Fintype.card (Vertex w) / 2) :
+  ∃ S T,
+    S ⊆ CubeParity.side w true ∧
+      #S = k ∧
+        T = CubeParity.side w false ∪ S ∧
+          #T = Fintype.card (Vertex w) / 2 + k ∧
+            ∀ (M : Finset (Vertex w × Vertex w)), CubeParity.Matching M → (∀ e ∈ M, CubeParity.InternalPos T e) → #M ≤ k
+'CubeParity.sharpness_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o Integration.olean Integration.lean
+Integrated.Cover (w : List ℚ) (S C : Finset (Vertex w)) : Prop
+'Integrated.Cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Integrated.retained_symm {w : List ℚ} {S : Finset (Vertex w)} {x y : Vertex w} (h : Component.retained w S x y) :
+  Component.retained w S y x
+'Integrated.retained_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Integrated.matching_of_cover_bound {w : List ℚ} {S : Finset (Vertex w)} {k : ℕ}
+  (bound : ∀ (C : Finset (Vertex w)), Integrated.Cover w S C → k ≤ #C) :
+  ∃ M, k ≤ #M ∧ Matching M ∧ ∀ e ∈ M, Component.retained w S e.1 e.2
+'Integrated.matching_of_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Integrated.matching_le_cover {w : List ℚ} {S C : Finset (Vertex w)} {M : Finset (Vertex w × Vertex w)} (hm : Matching M)
+  (he : ∀ e ∈ M, Component.retained w S e.1 e.2) (hc : Integrated.Cover w S C) : #M ≤ #C
+'Integrated.matching_le_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Integrated.matching_iff_cover_bound {w : List ℚ} {S : Finset (Vertex w)} {k : ℕ} :
+  (∃ M, k ≤ #M ∧ Matching M ∧ ∀ e ∈ M, Component.retained w S e.1 e.2) ↔
+    ∀ (C : Finset (Vertex w)), Integrated.Cover w S C → k ≤ #C
+'Integrated.matching_iff_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Integrated.exact_sharpness_of_cover_bound {w : List ℚ} (h : 0 < energy w) (k : ℕ) (hk : k ≤ Fintype.card (Vertex w) / 2)
+  (bound :
+    ∀ (T : Finset (Vertex w)),
+      #T = Fintype.card (Vertex w) / 2 + k → ∀ (C : Finset (Vertex w)), Integrated.Cover w T C → k ≤ #C) :
+  ∃ A T,
+    A ⊆ side w true ∧
+      #A = k ∧
+        T = side w false ∪ A ∧
+          #T = Fintype.card (Vertex w) / 2 + k ∧
+            Integrated.Cover w T A ∧
+              (∀ (C : Finset (Vertex w)), Integrated.Cover w T C → k ≤ #C) ∧
+                (∃ M, #M = k ∧ Matching M ∧ ∀ e ∈ M, Component.retained w T e.1 e.2) ∧
+                  ∀ (M : Finset (Vertex w × Vertex w)), Matching M → (∀ e ∈ M, Component.retained w T e.1 e.2) → #M ≤ k
+'Integrated.exact_sharpness_of_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o Profile.olean Profile.lean
+'Profile.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.cover_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.parity_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o Capstone.olean Capstone.lean
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o Audit.olean Audit.lean
+def Capstone.Bound : Prop :=
+∀ (w : List ℚ), (∀ a ∈ w, 0 ≤ a) → 0 < Neighbor.energy w → Profile.LocalBound w
+def Profile.LocalBound : List ℚ → Prop :=
+fun p => ∀ (U D : Finset (Neighbor.Vertex p)), Profile.Cover p U D → U.card - 2 ^ p.length / 2 ≤ D.card
+def Capstone.sizes : (w : List ℚ) → Finset (Neighbor.Vertex w) → Set ℕ :=
+fun w S => {n | ∃ M, M.card = n ∧ CubeParity.Matching M ∧ ∀ e ∈ M, Component.retained w S e.1 e.2}
+def CubeParity.Matching : {w : List ℚ} → Finset (Neighbor.Vertex w × Neighbor.Vertex w) → Prop :=
+fun {w} M => ∀ e ∈ M, ∀ f ∈ M, e.1 = f.1 ∨ e.1 = f.2 ∨ e.2 = f.1 ∨ e.2 = f.2 → e = f
+def Component.retained : (w : List ℚ) → Finset (Neighbor.Vertex w) → Neighbor.Vertex w → Neighbor.Vertex w → Prop :=
+fun w S v u => v ∈ S ∧ u ∈ S ∧ Component.positiveEdge w v u ∧ Neighbor.energy w ≤ Neighbor.degT S v * Neighbor.degT S u
+def Profile.HasProfile : {w z p : List ℚ} →
+  Component.Layout w z p → Finset (Neighbor.Vertex w) → (Neighbor.Vertex z → ℕ) → Prop :=
+fun {w z p} t S s => ∀ (c : Neighbor.Vertex z), (Component.fiber t S c).card = s c
+Capstone.matching {w : List ℚ} (b : Capstone.Bound) (hw : ∀ a ∈ w, 0 ≤ a) (he : 0 < Neighbor.energy w)
+  (S : Finset (Neighbor.Vertex w)) (k : ℕ) (hk : 2 ^ (w.length - 1) + k ≤ S.card) :
+  ∃ M,
+    M.card = k ∧
+      CubeParity.Matching M ∧
+        ∀ e ∈ M,
+          e.1 ∈ S ∧
+            e.2 ∈ S ∧
+              (∃ i, 0 < Neighbor.weightAt i w ∧ Neighbor.flipAt i w e.1 = e.2) ∧
+                Neighbor.energy w ≤ Neighbor.degT S e.1 * Neighbor.degT S e.2
+Capstone.sharpness {w : List ℚ} (b : Capstone.Bound) (hw : ∀ a ∈ w, 0 ≤ a) (he : 0 < Neighbor.energy w) (k : ℕ)
+  (hk : k ≤ 2 ^ (w.length - 1)) :
+  ∃ A S,
+    A ⊆ CubeParity.side w true ∧
+      A.card = k ∧ S = CubeParity.side w false ∪ A ∧ S.card = 2 ^ (w.length - 1) + k ∧ IsGreatest (Capstone.sizes w S) k
+Capstone.profile_minimum {w : List ℚ} (b : Capstone.Bound) (hw : ∀ a ∈ w, 0 ≤ a) (he : 0 < Neighbor.energy w)
+  (s : Neighbor.Vertex (Component.zeros w) → ℕ)
+  (hs : ∀ (c : Neighbor.Vertex (Component.zeros w)), s c ≤ 2 ^ (Component.positives w).length) :
+  IsLeast {n | ∃ S, Profile.HasProfile (Component.layout w hw) S s ∧ IsGreatest (Capstone.sizes w S) n}
+    (∑ c, (s c - 2 ^ ((Component.positives w).length - 1)))
+'Capstone.Bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capstone.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capstone.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capstone.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capstone.profile_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
++ for m in "${MODULES[@]}"
++ lean +leanprover/lean4:v4.35.0 -j1 -DwarningAsError=true -o Final.olean Final.lean
+FinalCube.bound_of_cover : Capstone.Bound
+@FinalCube.matching : ∀ {w : List ℚ},
+  (∀ a ∈ w, 0 ≤ a) →
+    0 < energy w →
+      ∀ (S : Finset (Vertex w)) (k : ℕ),
+        2 ^ (w.length - 1) + k ≤ #S →
+          ∃ M,
+            #M = k ∧
+              Matching M ∧
+                ∀ e ∈ M,
+                  e.1 ∈ S ∧
+                    e.2 ∈ S ∧ (∃ i, 0 < weightAt i w ∧ flipAt i w e.1 = e.2) ∧ energy w ≤ degT S e.1 * degT S e.2
+@FinalCube.sharpness : ∀ {w : List ℚ},
+  (∀ a ∈ w, 0 ≤ a) →
+    0 < energy w →
+      ∀ k ≤ 2 ^ (w.length - 1),
+        ∃ A S,
+          A ⊆ side w true ∧
+            #A = k ∧ S = side w false ∪ A ∧ #S = 2 ^ (w.length - 1) + k ∧ IsGreatest (Capstone.sizes w S) k
+@FinalCube.profile_minimum : ∀ {w : List ℚ} (hw : ∀ a ∈ w, 0 ≤ a),
+  0 < energy w →
+    ∀ (s : Vertex (Component.zeros w) → ℕ),
+      (∀ (c : Vertex (Component.zeros w)), s c ≤ 2 ^ (Component.positives w).length) →
+        IsLeast {n | ∃ S, Profile.HasProfile (Component.layout w hw) S s ∧ IsGreatest (Capstone.sizes w S) n}
+          (∑ c, (s c - 2 ^ ((Component.positives w).length - 1)))
+'FinalCube.bound_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinalCube.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinalCube.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinalCube.profile_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
++ set +x
+Neighbor.lean: OK
+SupportedSignal.lean: OK
+HeavyEdge.lean: OK
+Cover.lean: OK
+Components.lean: OK
+CoverMatching.lean: OK
+CubeParity.lean: OK
+Sharpness.lean: OK
+Integration.lean: OK
+Profile.lean: OK
+Capstone.lean: OK
+Audit.lean: OK
+Final.lean: OK
+verify.sh: OK
+README.md: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+lean-toolchain: OK
+EXIT=0
+2026-12-17T15:31:55-05:00
